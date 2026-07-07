@@ -108,6 +108,13 @@ public class Settings {
             private String parameters = String.join("&",
                     "?autoReconnect=true", "useSSL=false",
                     "useUnicode=true", "characterEncoding=UTF-8");
+
+            // Read the database password from the HUSKSYNC_DB_PW environment variable if set,
+            // otherwise fall back to the value configured in the config file.
+            public String getPassword() {
+                final String envPassword = System.getenv("HUSKSYNC_DB_PW");
+                return (envPassword != null && !envPassword.isEmpty()) ? envPassword : password;
+            }
         }
 
         @Comment("MYSQL, MARIADB, POSTGRES database Hikari connection pool properties. Don't modify this unless you know what you're doing!")
